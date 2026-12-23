@@ -1,5 +1,7 @@
 # RAMPART
 
+[![CI](https://github.com/huxayfa/RAMPART/actions/workflows/ci.yml/badge.svg)](https://github.com/huxayfa/RAMPART/actions/workflows/ci.yml)
+
 > A defensive platform-security framework for verifying boot state, constraining
 > component authority, isolating workloads, and recording system-integrity
 > events.
@@ -141,6 +143,12 @@ namespace isolation (when available), signed-baseline drift detection, signed
 update apply, downgrade rejection, interrupted-update safety, and audit
 checkpointing. Add `--keep` to retain the artifacts.
 
+A minimal, commented example using only the public API:
+
+```sh
+cargo run --example secure_boot_pipeline
+```
+
 Other commands:
 
 ```sh
@@ -266,17 +274,22 @@ integrity monitoring · TOCTOU · append-only logs · hash chaining · signed
 updates · rollback protection · threat modeling · negative security testing ·
 security measurement methodology.
 
-Each topic is connected to code, tests, or experiments in the `docs/` set:
-[`architecture`](docs/architecture.md) · [`threat model`](docs/threat-model.md) ·
-[`trust model`](docs/trust-model.md) · [`secure boot`](docs/secure-boot.md) ·
-[`measured boot`](docs/measured-boot.md) ·
-[`capabilities`](docs/capability-model.md) ·
-[`isolation`](docs/isolation-model.md) ·
-[`integrity`](docs/integrity-monitor.md) ·
-[`updates`](docs/update-security.md) · [`audit`](docs/audit-model.md) ·
-[`invariants`](docs/invariants.md) ·
-[`benchmark methodology`](docs/benchmark-methodology.md) ·
-[`limitations`](docs/limitations.md) · [`decisions`](docs/decisions/).
+Each topic is connected to code, tests, or experiments in the `docs/` set.
+Suggested paths:
+
+- [Documentation index](docs/README.md) — every document and reading path.
+- [Topic map](docs/topics.md) — each concept mapped to explanation, source, and evidence.
+- [Glossary](docs/glossary.md) — precise definitions of the terms used here.
+- [Architecture](docs/architecture.md) · [Threat model](docs/threat-model.md) ·
+  [Trust model](docs/trust-model.md) · [Invariants](docs/invariants.md) ·
+  [Limitations](docs/limitations.md).
+- Subsystem models: [secure boot](docs/secure-boot.md),
+  [measured boot](docs/measured-boot.md),
+  [capabilities](docs/capability-model.md), [isolation](docs/isolation-model.md),
+  [integrity](docs/integrity-monitor.md), [updates](docs/update-security.md),
+  [audit](docs/audit-model.md).
+- [Benchmark methodology](docs/benchmark-methodology.md) and
+  [decisions](docs/decisions/).
 
 ## Limitations
 
@@ -304,13 +317,17 @@ The full, itemized list: [`docs/limitations.md`](docs/limitations.md).
 
 ```
 src/            Rust implementation and CLI
+examples/       runnable public-API example
 tests/          integration, negative, property, and isolation tests
 benches/        reproducible benchmark harness
 experiments/    analysis script and measured results
 scripts/        build, test, benchmark, demo workflows
-docs/           architecture, models, invariants, limitations, ADRs
-.github/        CI workflow
+docs/           architecture, models, topic map, glossary, invariants, ADRs
+.github/        CI, issue templates, pull-request template
 ```
+
+Project history and governance files: [`CHANGELOG.md`](CHANGELOG.md),
+[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`NOTICE`](NOTICE).
 
 ## Contributing and security
 

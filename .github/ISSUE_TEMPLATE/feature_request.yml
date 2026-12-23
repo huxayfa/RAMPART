@@ -1,0 +1,53 @@
+name: Feature or research proposal
+description: Propose a capability, experiment, or documentation improvement.
+title: "[proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or question
+      description: What should RAMPART be able to do or answer that it cannot now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - boot verification
+        - measured boot
+        - capabilities
+        - isolation
+        - integrity
+        - updates / rollback
+        - audit
+        - trust / keys
+        - platform integration
+        - benchmarks / experiments
+        - documentation
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or acceptance criteria
+      description: Which test, measurement, or documented invariant would demonstrate success?
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This is defensive-only and does not add offensive capability.
+          required: true
+        - label: I understand claims must be supported by code, tests, or measurements.
+          required: true

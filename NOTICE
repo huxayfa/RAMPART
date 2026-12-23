@@ -1,0 +1,12 @@
+RAMPART
+Copyright 2026 RAMPART contributors
+
+This product is licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party Rust dependencies are pinned in Cargo.lock. Their licenses are
+compatible with Apache-2.0; most are dual-licensed MIT OR Apache-2.0, while
+ed25519-dalek and its dalek-cryptography dependencies are BSD-3-Clause. RAMPART
+does not vendor or modify third-party source code.
+
+RAMPART is a defensive security research framework and is provided without
+warranty, as described in the LICENSE.
