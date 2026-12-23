@@ -245,7 +245,7 @@ RAMPART/
 | 7 audit and observability | complete |
 | 8 emulator/platform integration | host-side platform layer complete; emulator integration not feasible here (no QEMU/OVMF), documented |
 | 9 verification and experiments | complete; 125 tests pass and benchmarks were measured |
-| 10 documentation and public release | documentation complete; public release pending |
+| 10 documentation and public release | completed and verified on GitHub |
 
 Related documents: [`threat-model.md`](threat-model.md),
 [`trust-model.md`](trust-model.md), [`invariants.md`](invariants.md),
