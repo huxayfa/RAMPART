@@ -1,0 +1,15 @@
+# Build output
+/target/
+
+# Test keys and secrets must never be committed.
+/keys/
+*.key
+*.key.json
+*.private.json
+.env
+.env.*
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*.rs.bk

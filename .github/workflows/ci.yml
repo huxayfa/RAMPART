@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Format, lint, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust components
+        run: rustup component add rustfmt clippy
+
+      - name: Show toolchain
+        run: rustc --version && cargo --version
+
+      - name: Formatting
+        run: cargo fmt --check
+
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        # The isolation integration test requires bubblewrap and unprivileged
+        # user namespaces. It reports a visible skip when unavailable; see
+        # docs/isolation-model.md. Set RAMPART_REQUIRE_ISOLATION=1 on a host
+        # with the backend to turn a skip into a failure.
+        run: cargo test
+
+      - name: Release build
+        run: cargo build --release
